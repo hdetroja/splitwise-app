@@ -1,0 +1,23 @@
+{
+  "name": "splitwise-clone",
+  "version": "1.0.0",
+  "description": "Splitwise-style expense sharing app",
+  "scripts": {
+    "dev": "concurrently \"npm --workspace apps/server run dev\" \"npm --workspace apps/web run dev\"",
+    "build": "npm run build -ws",
+    "test": "npm run test -ws",
+    "mobile:start": "npm --workspace apps/mobile run start",
+    "mobile:android": "npm --workspace apps/mobile run android",
+    "mobile:ios": "npm --workspace apps/mobile run ios"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ]
+}

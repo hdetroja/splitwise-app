@@ -1,0 +1,15 @@
+node_modules
+.DS_Store
+.env
+apps/server/dev.db
+apps/server/dev.db-journal
+apps/server/prisma/dev.db
+apps/server/prisma/dev.db-journal
+apps/server/node_modules
+apps/web/node_modules
+apps/mobile/node_modules
+apps/mobile/.expo
+apps/mobile/.eas
+apps/mobile/android
+apps/mobile/ios
+dist

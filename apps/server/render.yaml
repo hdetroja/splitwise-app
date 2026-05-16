@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: splitwise-backend
+    env: node
+    rootDir: apps/server
+    plan: free
+    buildCommand: npm install && npm run build && npm run db:push
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        value: file:./dev.db
+      - key: PORT
+        value: "10000"

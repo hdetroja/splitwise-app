@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Splitwise Clone",
+    "slug": "splitwise-clone-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "splitwiseclone",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourname.splitwiseclone"
+    },
+    "android": {
+      "package": "com.yourname.splitwiseclone"
+    },
+    "extra": {
+      "webUrl": "https://your-frontend-url.vercel.app"
+    }
+  }
+}

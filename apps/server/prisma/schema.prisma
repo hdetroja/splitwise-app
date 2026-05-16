@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  createdAt     DateTime       @default(now())
+  memberships   GroupMember[]
+  paidExpenses  Expense[]
+  splits        ExpenseSplit[]
+  expensePayers ExpensePayer[]
+}
+
+model Group {
+  id        Int           @id @default(autoincrement())
+  name      String
+  currency  String        @default("USD")
+  createdAt DateTime      @default(now())
+  members   GroupMember[]
+  expenses  Expense[]
+}
+
+model GroupMember {
+  id      Int   @id @default(autoincrement())
+  groupId Int
+  userId  Int
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+}
+
+model Expense {
+  id              Int              @id @default(autoincrement())
+  groupId         Int?             // null for direct (non-group) expenses
+  paidById        Int              // primary payer (kept for simple single-payer cases)
+  description     String
+  amount          Float
+  currency        String           @default("USD")
+  type            String           @default("expense") // "expense" | "refund"
+  linkedExpenseId Int?             // optional link back to original expense
+  createdAt       DateTime         @default(now())
+  group           Group?           @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  paidBy          User             @relation(fields: [paidById], references: [id], onDelete: Restrict)
+  splits          ExpenseSplit[]
+  payers          ExpensePayer[]
+}
+
+model ExpenseSplit {
+  id        Int     @id @default(autoincrement())
+  expenseId Int
+  userId    Int
+  amount    Float
+  expense   Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Restrict)
+}
+
+model ExpensePayer {
+  id        Int     @id @default(autoincrement())
+  expenseId Int
+  userId    Int
+  amount    Float   // how much this person paid
+  expense   Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([expenseId, userId])
+}
